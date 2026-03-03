@@ -33,7 +33,13 @@ public class TodoController {
 
     @GetMapping("/new")
     public String showNewForm() {
-        return "todo/form";
+        return "todo/new";
+    }
+
+    @GetMapping("/confirm")
+    public String confirmByGet(@RequestParam(name = "title", required = false) String title, Model model) {
+        model.addAttribute("title", title);
+        return "todo/confirm";
     }
 
     @GetMapping("/{id}/edit")
